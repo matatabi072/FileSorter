@@ -1,0 +1,18 @@
+/target
+Cargo.lock
+*.rs.bk
+.DS_Store
+Thumbs.db
+
+# アプリのローカルデータ
+config.json
+*.log.jsonl
+*.state.json
+*.tmp
+*.backup.json
+*.corrupt.json
+
+# 非公開ドキュメント
+/private/
+*_非公開.md
+*_private.md

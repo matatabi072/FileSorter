@@ -1,0 +1,35 @@
+[package]
+name = "file_sorter"
+version = "0.1.0"
+edition = "2021"
+description = "超軽量ファイル自動振り分けツール（Rust・単一exe・環境依存なし）"
+
+# コアはライブラリに置き、CLI と GUI の 2 バイナリで共有する。
+[lib]
+name = "file_sorter"
+path = "src/lib.rs"
+
+[[bin]]
+name = "file_sorter"           # CLI（タスクスケジューラ/自動化向け）
+path = "src/bin/file_sorter/main.rs"
+
+[[bin]]
+name = "file_sorter_gui"       # GUI（初心者向け・既定の入口）
+path = "src/bin/file_sorter_gui/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+kamadak-exif = "0.5"
+notify = "6"
+notify-debouncer-full = "0.3"
+eframe = "0.29"
+egui = "0.29"
+rfd = { version = "0.14", default-features = false, features = ["common-controls-v6"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+codegen-units = 1
